@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Ecommerce</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Simple Ecommerce Store</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/cart">Cart (<%= cart.items.length %>)</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <section class="product-card">
+        <h2>Welcome!</h2>
+        <p>Browse a small storefront with 3 products, add items to your cart, and checkout with Cash on Delivery.</p>
+        <p>
+          <a class="button" href="/products">View Products</a>
+          <a class="button-secondary" href="/cart">View Cart</a>
+        </p>
+      </section>
+
+      <section class="product-list">
+        <% products.forEach((product) => { %>
+          <div class="product-card">
+            <h2><%= product.name %></h2>
+            <p><%= product.description %></p>
+            <p><strong>$<%= product.price.toFixed(2) %></strong></p>
+          </div>
+        <% }) %>
+      </section>
+    </div>
+
+    <footer>
+      Built with Node.js, Express, and EJS.
+    </footer>
+  </body>
+</html>

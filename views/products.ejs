@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products - Simple Ecommerce</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Product Catalog</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/cart">Cart (<%= cart.items.length %>)</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <section class="product-list">
+        <% products.forEach((product) => { %>
+          <div class="product-card">
+            <h2><%= product.name %></h2>
+            <p><%= product.description %></p>
+            <p><strong>$<%= product.price.toFixed(2) %></strong></p>
+            <form method="POST" action="/cart/add">
+              <input type="hidden" name="productId" value="<%= product.id %>" />
+              <button class="button" type="submit">Add to Cart</button>
+            </form>
+          </div>
+        <% }) %>
+      </section>
+    </div>
+
+    <footer>
+      Add items to your cart and checkout with COD.
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - Simple Ecommerce</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Checkout</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/cart">Cart (<%= cart.items.length %>)</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <div class="summary">
+        <h2>Order Summary</h2>
+        <% cart.items.forEach((item) => { %>
+          <div>
+            <strong><%= item.product.name %></strong>
+            <p>Qty: <%= item.quantity %> — $<%= item.total.toFixed(2) %></p>
+          </div>
+        <% }) %>
+        <hr />
+        <p><strong>Subtotal: $<%= cart.subtotal.toFixed(2) %></strong></p>
+      </div>
+
+      <div class="product-card">
+        <h2>Payment</h2>
+        <p>Select Cash on Delivery to place your order.</p>
+        <form method="POST" action="/checkout">
+          <div class="form-row">
+            <label>
+              <input type="radio" name="paymentMethod" value="Cash on Delivery" checked />
+              Cash on Delivery
+            </label>
+          </div>
+          <div class="form-row">
+            <button class="button" type="submit">Place Order</button>
+            <a class="button-secondary" href="/cart">Back to Cart</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      Simple checkout flow with Cash on Delivery.
+    </footer>
+  </body>
+</html>

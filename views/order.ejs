@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Confirmation - Simple Ecommerce</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Thank You for Your Order</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/cart">Cart</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <div class="product-card">
+        <h2>Order ID: <%= order.id %></h2>
+        <p>Your order has been placed using <strong><%= order.paymentMethod %></strong>.</p>
+        <p>We will prepare your items and get them ready for delivery.</p>
+      </div>
+
+      <div class="summary">
+        <h3>Order details</h3>
+        <% order.items.forEach((item) => { %>
+          <div>
+            <strong><%= item.product.name %></strong>
+            <p>Qty: <%= item.quantity %> — $<%= item.total.toFixed(2) %></p>
+          </div>
+        <% }) %>
+        <hr />
+        <p><strong>Total: $<%= order.subtotal.toFixed(2) %></strong></p>
+      </div>
+    </div>
+
+    <footer>
+      Visit Products to continue shopping.
+    </footer>
+  </body>
+</html>
